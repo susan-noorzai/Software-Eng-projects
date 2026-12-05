@@ -1,0 +1,173 @@
+man(1)                          mfe man page                                              man(1)
+
+NAME
+       mfe - Monster File Editor for Angband game
+
+COMMAND
+       python mfe.py /path/to/gamedata
+
+DESCRIPTION
+       The Monster File Editor (MFE) is a command-line utility designed to edit monster attributes in the Angband
+       game. It allows users to modify various monster properties including name, speed, hit-points, experience,
+       blows, flags, descriptions, and more. After editing, the program saves the changes to a new file which can be
+       used to replace the original monster file in the Angband game.
+
+USAGE
+       The program is started by running 'python mfe.py /path/to/gamedata'. The path to the Angband gamedata directory
+       is required as a command-line argument. The program will then load the monster data and related files.
+
+       Main Menu
+
+       After loading the monster data, the program presents the main menu with the following options:
+
+       category: Browse monsters by category (base monster type)
+
+       name: Search for and edit a specific monster by name
+
+       save: Save changes to a new file
+
+       exit: Exit the program without saving
+
+       Editing Monsters
+
+       When a monster is selected for editing, the program displays all current attributes of the monster. The user
+       can then:
+
+       1. Enter the name of an attribute to modify
+
+       2. Enter a new value for the attribute
+
+       3. Type 'done' to finish editing the current monster
+
+       When editing "blow" attributes, the program will validate the entered method and effect against the valid blow
+       methods and effects defined in the related data files.
+
+       Saving Changes
+
+       After editing one or more monsters, the user can save the changes at any time. The program will prompt for
+       a filename to save the modified monster data. If no filename is specified, the default "monster_updated.txt"
+       will be used. The file will be saved in the same gamedata directory.
+
+ATTRIBUTES
+       The following attributes can be edited for each monster:
+
+       name: The name of the monster
+
+       speed: Movement speed (unsigned integer)
+
+       hp: Hit points (unsigned integer)
+
+       exp: Experience granted when killed (unsigned integer)
+
+       blow: Monster attacks (up to 4 different attacks)
+
+       flags: Special abilities and traits
+
+       flags-off: Flags to be removed
+
+       desc: Monster description
+
+       drop: Items dropped by the monster
+
+       friends: Monsters that accompany this monster
+
+       Additional attributes as available in the monster definition
+
+       Blow Format
+
+       Blow attributes follow the format METHOD:EFFECT:DAMAGE where:
+
+       METHOD: The attack method (e.g., CLAW, BITE) defined in blow_methods.txt
+
+       EFFECT: The effect of the attack (e.g., HURT, POISON) defined in blow_effects.txt
+
+       DAMAGE: The damage formula (e.g., 2d6, 3d8)
+
+FILES
+       monster.txt: The main monster definition file
+
+       blow_methods.txt: Contains valid attack methods
+
+       blow_effects.txt: Contains valid attack effects
+
+       monster_updated.txt: Default output file for modified monster data
+
+EXAMPLES
+       $ python mfe.py /Users/player/Angband/gamedata
+
+       Do you want to search by category or name? (category/name/save/exit): category
+
+       Available Categories:
+
+       - player
+       - townsfolk
+       - canine
+       - dragon
+       - troll
+       [... more categories ...]
+
+       Select category name: canine
+
+       Monsters in category 'canine':
+
+       - wild dog
+       - wolf
+       - werewolf
+       [... more monsters ...]
+
+       Enter monster name to edit: wild dog
+
+       Editing wild dog
+
+       Current Attributes:
+
+         name: wild dog
+         base: canine
+         speed: 110
+         hit-points: 3
+         experience: 1
+         blow: BITE:HURT:1d1
+         flags: GROUP_AI
+         friends: 100:2d7:Same
+         desc: It is a yapping snarling dog, dangerous when in a pack.
+
+       Enter the attribute you want to change (or type 'done' to finish): speed
+       Enter new value for speed (110): 120
+       ✅ speed updated successfully!
+
+       Enter attribute to change (or 'done' to finish): done
+
+       Do you want to search by category or name? (category/name/save/exit): save
+       Enter filename to save changes (default: monster_updated.txt):
+
+       ✅ Monsters saved to /Users/player/Angband/gamedata/monster_updated.txt
+
+NOTES
+       1. The user must have write access to the Angband gamedata directory to save modified files.
+
+       2. It is recommended to back up the original monster.txt file before replacing it with the modified version.
+
+       3. The program validates certain attribute values against the game's requirements, but it is ultimately the
+       user's responsibility to ensure the edited monsters remain balanced within the game.
+
+SEE ALSO
+       Angband game documentation
+
+BUGS
+       No known bugs.
+
+AUTHOR
+       Course Assignment A07
+
+       AKASH HADAGALI PERSETTI
+
+       VISMITH UPADHYA PARAMPALLI JAGADEESHA
+
+       SUSAN NOORZAI
+
+       MITANSHU BHOOT
+
+       OWEN BOWCOTT
+
+1.0                            03 March 2025                                              man(1)
+

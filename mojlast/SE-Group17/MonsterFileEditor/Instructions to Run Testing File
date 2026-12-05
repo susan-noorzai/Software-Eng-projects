@@ -1,0 +1,59 @@
+# Instructions to Run Tests for Monster File Editor (MFE)
+
+## Prerequisites
+Ensure you have the following installed:
+- Python 3.x
+- `unittest` (comes pre-installed with Python)
+
+## Repository Structure
+Your repository should have the following files:
+```
+repository_root/
+│-- mfe.py                    # The main script for the Monster File Editor
+│-- test_mfe.py               # The test script for running unit tests
+│-- gamedata/                 # Folder containing game data files
+│   ├── monster.txt           # Sample monster data file
+│   ├── blow_methods.txt      # File containing valid blow methods
+│   ├── blow_effects.txt      # File containing valid blow effects
+│-- README.md                 # Documentation about the project
+```
+
+## Running Tests
+To execute all unit tests, follow these steps:
+
+### 1. Navigate to the Project Directory
+Open a terminal and navigate to the repository:
+```sh
+cd /path/to/repository_root
+```
+
+### 2. Run the Tests
+Use the following command to run all test cases:
+```sh
+python3 -m unittest test_mfe.py
+```
+
+### 3. Expected Output
+If all tests pass, you should see output similar to this:
+```
+..............
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+```
+If any tests fail, you will see an error message with details about the failure.
+
+## Debugging Failing Tests
+- Check the test output for specific errors.
+- Ensure supporting files (`monster.txt`, `blow_methods.txt`, `blow_effects.txt`) exist and are correctly formatted.
+- Verify that `mfe.py` implements the expected functions.
+
+## Supporting Files
+- `monster.txt`: Stores monster attributes (name, speed, base type, etc.).
+- `blow_methods.txt`: Lists valid attack methods for monsters.
+- `blow_effects.txt`: Lists valid effects of attacks.
+
+For more details, refer to the `README.md` file in the repository.
+
+

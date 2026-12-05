@@ -1,0 +1,422 @@
+﻿Instructions for Running Tests for Monster File Editor (MFE)
+    1 Start the Program
+Open your terminal or command prompt and navigate to the folder containing mfe.py.
+Run the code using:
+python mfe.py
+ 
+2. Enter Gamedata Path
+The program will prompt:
+Enter the path to the gamedata directory:
+ 
+Enter the path of the file or hit enter if the path is the default path.
+ 
+3. Choose Search Type
+ 
+The program will ask:
+Do you want to search by category or name? (category/name/exit):
+Option	Description
+category	Lists available monster categories
+name	Directly search for a monster by name
+exit	Exit the program
+Input Example:
+Category
+ 
+4. Category Search (If Chosen)
+ 
+If you select category, the program will display:
+ 
+Available Categories:
+- canine
+- feline
+- humanoid
+- reptile
+ 
+Select category name:
+ 
+Input Example:
+canine
+It will then list all monsters under the selected category:
+markdown
+ 
+Monsters in category 'canine':
+- scruffy little dog
+- wild dog
+ 
+5. Select Monster to Edit
+ 
+The program will prompt:
+Enter monster name to edit:
+ 
+Input Example:
+scruffy little dog
+ 
+6. View Current Attributes
+ 
+The selected monster's details will display:
+Editing scruffy little dog
+Current Attributes:
+ name: scruffy little dog
+ base: canine
+ speed: 110
+ blow: BITE:HURT:1d1
+ 
+7. Edit Attributes
+ 
+The program will prompt:
+Enter the attribute you want to change (or type 'done' to finish):
+ 
+Input Example:
+Speed
+ 
+Then:
+Enter new value for speed (110):
+120
+Are you sure you want to change speed to 120? (yes/no):
+ 
+Input Example:
+yes
+Output:
+speed updated successfully!
+ 
+8. Edit Blow Attribute (Method and Effect Validation)
+ 
+If you want to edit the blow attribute:
+Enter the attribute you want to change: blow
+Enter blow method: BITE
+Enter blow effect: POISON
+ 
+Valid Output:
+Blow updated to BITE:POISON
+Invalid Output (for wrong method or effect):
+Invalid blow method or effect.
+ 
+9. Finish Editing
+ 
+When you're done editing, type:
+done
+ 
+10. Save the File
+ 
+After editing, the program will prompt:
+Enter filename to save changes (default: monster_updated.txt):
+ 
+Input Example:
+my_monsters.txt
+Output:
+Monsters saved to <path to code>/my_monsters.txt
+ 
+11. Exit the Program
+ 
+After saving, the program will ask:
+Do you want to search by category or name? (category/name/exit):
+Input Example:
+exit
+ 
+Example Input Flow Summary
+Enter the path to the gamedata directory: <path to code>
+Do you want to search by category or name? (category/name/exit): category
+Available Categories:
+- canine
+- feline
+Select category name: canine
+Monsters in category 'canine':
+- scruffy little dog
+Enter monster name to edit: scruffy little dog
+Editing scruffy little dog
+Enter the attribute you want to change (or type 'done' to finish): speed
+Enter new value for speed (110): 120
+Are you sure you want to change speed to 120? (yes/no): yes
+speed updated successfully!
+Enter the attribute you want to change (or type 'done' to finish): blow
+Enter blow method: BITE
+Enter blow effect: POISON
+Blow updated to BITE:POISON
+Enter the attribute you want to change (or type 'done' to finish): done
+Enter filename to save changes (default: monster_updated.txt): my_monsters.txt
+Monsters saved to <path to code>/my_monsters.txt
+Do you want to search by category or name? (category/name/exit): exit
+ 
+ 
+TEST CASES:
+Here is a comprehensive list of 30 test cases covering all possible scenarios, including:
+    • Valid Inputs
+    • Invalid Inputs
+    • Edge Cases
+    • Blow Method and Effect Validations
+    • File Save Scenarios
+    • Category Search and Navigation
+
+    1 Basic Valid Monster Search (Name):
+ 
+Input:
+Do you want to search by category or name? (category/name/exit): name
+Enter monster name to edit: scrawny cat
+ 
+Expected Output:
+    • Displays monster details
+    • Allows editing
+
+    1 Basic Valid Monster Search (Category)
+ 
+Input:
+Do you want to search by category or name? (category/name/exit): category
+Select category name: canine
+Enter monster name to edit: scruffy little dog
+ 
+Expected Output:
+    • Displays monsters under canine
+    • Allows editing
+
+    1 Invalid Monster Name
+ 
+Input:
+Enter monster name to edit: random monster
+ 
+Expected Output:
+Monster not found.
+
+    1 Edit Simple Attribute
+ 
+Input:
+Enter the attribute you want to change: hit-points
+Enter new value for hit-points (2): 10
+Are you sure? (yes/no): yes
+ 
+Expected Output:
+hit-points updated successfully!
+
+    1 Edit Invalid Attribute
+ 
+Input:
+Enter the attribute you want to change: invalid_attribute
+ 
+Expected Output:
+Invalid attribute name.
+
+    1 Edit Blow Attribute with Valid Method and Effect
+ 
+Input:
+Enter the attribute you want to change: blow
+Enter blow method: BITE
+Enter blow effect: HURT
+ 
+Expected Output:
+Blow updated to BITE:HURT
+
+    1 Edit Blow Attribute with Invalid Method
+ 
+Input:
+Enter the attribute you want to change: blow
+Enter blow method: SMASH
+Enter blow effect: HURT
+ 
+Expected Output:
+Invalid blow method or effect.
+
+    1 Edit Blow Attribute with Invalid Effect
+ 
+Input:
+Enter the attribute you want to change: blow
+Enter blow method: BITE
+Enter blow effect: BURN
+ 
+Expected Output:
+Invalid blow method or effect.
+
+    1 Search for Category with Valid Base
+ 
+Input:
+Do you want to search by category or name? (category/name/exit): category
+Select category name: feline
+ 
+Expected Output:
+Monsters in category 'feline':
+- scrawny cat
+- wild cat
+
+    1 Search for Category with Invalid Base
+ 
+Input:
+Select category name: unknown_category
+ 
+Expected Output:
+No monsters found.
+
+    1 Save File with Custom Name
+ 
+Input:
+Enter filename to save changes (default: monster_updated.txt): custom_file.txt
+ 
+Expected Output:
+Monsters saved to /path/to/gamedata/custom_file.txt
+
+12. Save File with Default Name
+Input:
+Enter filename to save changes (default: monster_updated.txt):
+ 
+Expected Output:
+Monsters saved to /path/to/gamedata/monster_updated.txt
+
+13. Save File with Invalid Path
+ 
+Input:
+Enter filename to save changes (default: monster_updated.txt): /invalid_path/monsters.txt
+ 
+Expected Output:
+Error: Cannot save file.
+
+14. Case-Insensitive Blow Method Validation
+ 
+Input:
+Enter blow method: bite
+Enter blow effect: hurt
+ 
+Expected Output:
+Blow updated to BITE:HURT
+
+15. Case-Insensitive Blow Effect Validation
+ 
+Input:
+Enter blow method: BITE
+Enter blow effect: poison
+ 
+Expected Output:
+Blow updated to BITE:POISON
+
+16. Empty Monster Name Search
+ 
+Input:
+Enter monster name to edit:
+ 
+Expected Output:
+Monster not found.
+
+17. Multiple Blow Attributes (Valid)
+ 
+Input:
+Enter attribute to change: blow
+Enter blow method: CLAW
+Enter blow effect: HURT
+Enter attribute to change: blow
+Enter blow method: BITE
+Enter blow effect: POISON
+ 
+Expected Output:
+Blow updated to CLAW:HURT
+Blow updated to BITE:POISON
+
+18. Duplicate Monster Name Search
+ 
+Input:
+Enter monster name to edit: Farmer Maggot
+ 
+Expected Output:
+Editing Farmer Maggot
+
+19. Empty Blow Method or Effect
+ 
+Input:
+Enter blow method:
+Enter blow effect: HURT
+ 
+Expected Output:
+Invalid blow method or effect.
+
+20. Add New Drop Attribute
+ 
+Input:
+Enter the attribute you want to change: drop
+Enter new value: potion:Healing:50:1:2
+Are you sure? (yes/no): yes
+ 
+Expected Output:
+drop updated successfully!
+
+21. Attribute with Multiple Values (desc)
+ 
+Input:
+Enter the attribute you want to change: desc
+Enter new value: This is a new description.
+Are you sure? (yes/no): yes
+ 
+Expected Output:
+desc updated successfully!
+
+22. Edit Unique Monster (Farmer Maggot)
+ 
+Input:
+Enter monster name to edit: Farmer Maggot
+Enter attribute to change: speed
+Enter new value: 120
+Are you sure? (yes/no): yes
+ 
+Expected Output:
+speed updated successfully!
+
+23. Edit Non-Existent Attribute
+ 
+Input:
+Enter the attribute you want to change: magical_power
+ 
+Expected Output:
+Invalid attribute name.
+
+24. Display Valid Blow Methods Before Input
+ 
+Input:
+Enter blow method: ?
+ 
+Expected Output:
+Valid Blow Methods:
+HIT, TOUCH, BITE, CLAW, STING, PUNCH, GAZE
+
+25. Exit Without Changes
+Input:
+Do you want to search by category or name? (category/name/exit): exit
+ 
+Expected Output:
+Program terminated.
+
+26. Random Valid Monster Search
+ 
+Input:
+Enter monster name to edit: cave spider
+ 
+Expected Output:
+Editing cave spider
+
+27. Edit Light Attribute
+ 
+Input:
+Enter the attribute you want to change: light
+Enter new value: 3
+ 
+Expected Output:
+light updated successfully!
+
+28. Edit Spell Frequency
+ 
+Input:
+Enter the attribute you want to change: spell-freq
+Enter new value: 7
+ 
+Expected Output:
+spell-freq updated successfully!
+
+29. Set Armor Class
+ 
+Input:
+Enter the attribute you want to change: armor-class
+Enter new value: 25
+ 
+Expected Output:
+armor-class updated successfully!
+
+30. Search with Similar Name (Fuzzy Search)
+ 
+Input:
+Enter monster name to edit: scruffy cat
+ 
+Expected Output:
+Did you mean:
+- scrawny cat

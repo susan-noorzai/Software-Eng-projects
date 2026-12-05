@@ -1,0 +1,131 @@
+# TIME ACCOUNTING DOCUMENT
+
+Monster File Editor (MFE) Project Team: Team 17 Date: March 3, 2025
+
+## 1. ORIGINAL EFFORT ESTIMATION
+
+  Task                          Estimated Time (Hours)
+  ----------------------------- ------------------------
+  Program design                3
+  File parsing implementation   5
+  Editing functionality         6
+  Data validation               5
+  Saving functionality          3
+  Validating test cases         4
+  Bug fixes & refinements       2
+  **Total Estimate**            **28 hours**
+
+## 2. ACTUAL EFFORT SPENT
+
+  ------------------------------------------------------------------------
+  Task                   Estimated Time       Actual Time       Variance
+                         (Hours)              (Hours)           
+  ---------------------- -------------------- ----------------- ----------
+  Program design         3                    5                 +2
+
+  File parsing           5                    7                 +2
+  implementation                                                
+
+  Editing functionality  6                    6.5               +0.5
+
+  Data validation        5                    8                 +3
+
+  Saving functionality   3                    2                 -1
+
+  Validating test cases  4                    4.5               +0.5
+
+  Bug fixes &            2                    4                 +2
+  refinements                                                   
+
+  **Total**              **28 hours**         **37 hours**      **+9**
+  ------------------------------------------------------------------------
+
+## 3. ANALYSIS OF TIME VARIANCES
+
+Our team spent a total of 37 hours on the Monster File Editor project,
+which is 9 hours (approximately 32%) more than our original estimate of
+28 hours. Below is an analysis explaining the significant variances in
+each task area:
+
+**Program Design (+2 hours)**: The additional time was required to fully
+understand the structure of Angband's monster data files. We needed to
+create more comprehensive class diagrams and flow charts to properly map
+the relationships between monster attributes and the supporting game
+files (blow_methods.txt and blow_effects.txt). This extra planning time
+proved valuable in the implementation phases.
+
+**File Parsing Implementation (+2 hours)**: The parsing logic for
+monster.txt proved more complex than initially estimated. The file
+format contained numerous edge cases, including multi-valued attributes
+and special formatting requirements. We encountered challenges
+particularly with properly identifying and separating monster records
+that shared similar attribute keys.
+
+**Editing Functionality (+0.5 hours)**: This task aligned closely with
+our estimate. The slight overrun was due to implementing additional
+input validation to prevent users from entering invalid data formats.
+
+**Data Validation (+3 hours)**: This represented our largest time
+overrun. The validation requirements for monster attributes were more
+intricate than anticipated, particularly for the "blow" attributes which
+required cross-referencing with two separate data files
+(blow_methods.txt and blow_effects.txt). Ensuring proper validation
+while providing meaningful error messages to users required significant
+additional development time.
+
+**Saving Functionality (-1 hour)**: This task was completed under
+budget. Once the monster data structure was properly implemented,
+serializing it back to the required format was more straightforward than
+expected.
+
+**Validating Test Cases (+0.5 hours)**: Testing aligned closely with our
+estimate. We needed slightly more time to create test cases for the
+various edge conditions discovered during implementation.
+
+**Bug Fixes & Refinements (+2 hours)**: We significantly underestimated
+the time needed for bug fixes. Several edge cases were discovered during
+comprehensive testing, particularly related to handling special
+characters in monster descriptions and properly managing multi-valued
+attributes.
+
+## 4. TEAM MEMBER CONTRIBUTIONS
+
+  -----------------------------------------------------------------------
+  Team Member    Hours           Primary Responsibilities
+                 Contributed     
+  -------------- --------------- ----------------------------------------
+  Vismith        8.5             Program design, file parsing
+                                 implementation
+
+  Owen           6               Editing functionality, saving
+                                 functionality
+
+  Akash          7               User interface development,
+                                 documentation
+
+  Mitanshu       8               Data validation, testing
+
+  
+  Susan          6.5             Saving functionality, bug fixes
+
+  **Total**      **37**          
+  -----------------------------------------------------------------------
+
+## 6. CONCLUSION
+
+The Monster File Editor project was completed successfully with a total
+time investment of 37 hours, which exceeded our original estimate of 28
+hours by approximately 32%. The primary areas requiring additional time
+were related to data structure complexity, validation requirements, and
+bug fixes for edge cases.
+
+Despite these challenges, the team delivered a fully functional program
+that meets all specified requirements. The application successfully
+allows users to edit monster attributes in the Angband game, validates
+input against game requirements, and saves the modified data in the
+correct format for use in the game.
+
+The experience gained in parsing and manipulating complex data formats
+will be valuable for future projects. Moving forward, we would allocate
+more time for initial analysis of external data formats and create more
+comprehensive test plans before beginning implementation.
