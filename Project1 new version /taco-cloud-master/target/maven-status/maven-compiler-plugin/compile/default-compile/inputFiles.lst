@@ -1,0 +1,8 @@
+/Users/susan-razeq/Downloads/taco-cloud-master/src/main/java/edu/iu/p566/note_reminder/NoteReminderApplication.java
+/Users/susan-razeq/Downloads/taco-cloud-master/src/main/java/edu/iu/p566/note_reminder/config/SecurityConfig.java
+/Users/susan-razeq/Downloads/taco-cloud-master/src/main/java/edu/iu/p566/note_reminder/controllers/AuthController.java
+/Users/susan-razeq/Downloads/taco-cloud-master/src/main/java/edu/iu/p566/note_reminder/controllers/NoteController.java
+/Users/susan-razeq/Downloads/taco-cloud-master/src/main/java/edu/iu/p566/note_reminder/data/NoteRepository.java
+/Users/susan-razeq/Downloads/taco-cloud-master/src/main/java/edu/iu/p566/note_reminder/model/Note.java
+/Users/susan-razeq/Downloads/taco-cloud-master/src/main/java/edu/iu/p566/note_reminder/model/User.java
+/Users/susan-razeq/Downloads/taco-cloud-master/src/main/java/edu/iu/p566/note_reminder/service/NoteService.java
